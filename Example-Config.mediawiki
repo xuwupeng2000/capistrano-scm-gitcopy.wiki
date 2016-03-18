@@ -1,0 +1,11 @@
+deploy.rb
+    set :application, 'my_app'
+    set :repo_url, "file://" + Dir::pwd + "/.git"
+    set :deploy_to, '/var/www/my_app_name'
+    set :scm, :gitcopy
+
+production.rb
+    server 'www.my_server.com', user: 'deployer', roles: %w{app db web}
+
+Always use Bundler: 
+'''bundle exec cap production deploy'''
